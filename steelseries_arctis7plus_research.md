@@ -19,7 +19,7 @@ The Arctis 7+ USB dongle (PID 0x2212, firmware rev 0x0110) presents as a USB Com
 
 | Interface | Class | Usage Page | Description |
 |-----------|-------|------------|-------------|
-| MI_00 | Audio (0x01) | — | USB audio device (headset audio) |
+| MI_00 | Audio (0x01) | - | USB audio device (headset audio) |
 | MI_03 | HID (0x03) | 0xFFC0 | Vendor-defined (proprietary command channel) |
 | MI_04 | HID (0x03) | 0x000C | Consumer control (volume, media keys) |
 | MI_05 | HID (0x03) | 0xFF00 | Vendor-defined (secondary proprietary channel) |
@@ -99,10 +99,10 @@ This information is transmitted continuously and is accessible to any process mo
 
 ## Security Observations
 
-1. **No authentication on vendor interfaces** — MI_03 and MI_05 accept commands without any challenge/response authentication
-2. **Exclusive driver lock** — GG holds an exclusive lock on MI_03, which functions as a single point of failure; crashing GG releases the lock and allows third-party access
-3. **Plaintext firmware version** — Device continuously broadcasts firmware version in cleartext
-4. **Undocumented command surface** — The FFC0 and FF00 usage page interfaces have no public documentation; the full command set is unknown and potentially exploitable
+1. **No authentication on vendor interfaces** - MI_03 and MI_05 accept commands without any challenge/response authentication
+2. **Exclusive driver lock** - GG holds an exclusive lock on MI_03, which functions as a single point of failure; crashing GG releases the lock and allows third-party access
+3. **Plaintext firmware version** - Device continuously broadcasts firmware version in cleartext
+4. **Undocumented command surface** - The FFC0 and FF00 usage page interfaces have no public documentation; the full command set is unknown and potentially exploitable
 
 ---
 
@@ -149,9 +149,9 @@ for i, b in enumerate(raw_list):
 - [ ] Map full command set for MI_03 FFC0 interface by intercepting all GG software interactions
 - [ ] Identify EQ and ChatMix command bytes via differential analysis during GG setting changes
 - [ ] Test whether button events can be injected by replaying the 4-packet sequence
-- [ ] Analyze MI_05 FF00 interface — purpose currently unknown
+- [ ] Analyze MI_05 FF00 interface - purpose currently unknown
 - [ ] RF layer analysis of 2.4GHz communication between headset and dongle (pending NRF24L01 module)
-- [ ] Firmware update channel analysis — determine if updates are cryptographically signed
+- [ ] Firmware update channel analysis - determine if updates are cryptographically signed
 
 ---
 
@@ -159,11 +159,15 @@ for i, b in enumerate(raw_list):
 
 This research was conducted on personally owned hardware for educational and security research purposes. No vulnerabilities have been reported to SteelSeries at time of writing. Findings will be submitted for responsible disclosure.
 
+This was part of research on attempting a 2.4GHz wireless HID injection attack surface analysis - specifically investigating whether consumer wireless peripherals expose exploitable protocol weaknesses that could allow unauthorized HID command injection without physical access to the target system.
+
+Artificial Intelligence was used in the making of this report, however is not a reflection of the work.
+
 ---
 
 ## References
 
-- USB HID Usage Tables 1.3 — usb.org
-- SteelSeries GG Software — steelseries.com
+- USB HID Usage Tables 1.3 - usb.org
+- SteelSeries GG Software - steelseries.com
 - Wireshark USBPcap documentation
-- Windows PnP Device Property Keys — Microsoft Docs
+- Windows PnP Device Property Keys - Microsoft Docs
